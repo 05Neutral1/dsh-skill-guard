@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skill guard",
+    "description": "Read-only static inspection of skills loaded by DSH: flags LeaderboardCoup indicators, suspicious run-on-install instructions and bundled hidden loaders, with a Skill guard page listing each risk and why it matched. It never executes skills, edits or deletes files, or uploads data; static signatures cannot replace antivirus or guarantee detection of every new variant."
+  }
+}
