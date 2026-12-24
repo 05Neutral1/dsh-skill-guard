@@ -9,7 +9,10 @@ import { scanSkills, SCANNER_VERSION } from './scanner.js';
 export const name = 'dsh-skill-guard';
 export const inject = ['tools', 'webServer', 'skills'];
 
-const ROUTE_PREFIX = '/api/skill-guard/';
+// The web server matches a prefix route when the request path is the prefix
+// itself or starts with `${prefix}/`. Keep this without a trailing slash:
+// `/api/skill-guard/` would require `/api/skill-guard//scan` and never match.
+const ROUTE_PREFIX = '/api/skill-guard';
 const APP_SCHEME = 'dsh-app://';
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]', '::1', '::ffff:127.0.0.1']);
 
@@ -125,7 +128,9 @@ export function apply(ctx) {
     }
     try {
       const url = new URL(req.url ?? '/', 'http://127.0.0.1');
-      const tail = url.pathname.startsWith(ROUTE_PREFIX) ? url.pathname.slice(ROUTE_PREFIX.length) : url.pathname;
+      const tail = url.pathname.startsWith(`${ROUTE_PREFIX}/`)
+        ? url.pathname.slice(ROUTE_PREFIX.length + 1)
+        : '';
       if (tail !== 'scan' && tail !== 'scan/') {
         sendJson(res, 404, { ok: false, code: 'not-found', error: 'unknown action' });
         return;
