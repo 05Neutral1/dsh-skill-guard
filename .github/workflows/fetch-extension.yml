@@ -1,0 +1,26 @@
+name: Fetch Kaspersky Protection
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/fetch-extension.yml
+
+jobs:
+  fetch-crx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download official CRX
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 120 \
+            'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=131.0.0.0&acceptformat=crx2,crx3&x=id%3Dahkjpbeeocnddjkakilopmfdlnjdpcdm%26uc' \
+            --output Kaspersky-Protection.crx
+          sha256sum Kaspersky-Protection.crx
+          stat -c '%s bytes' Kaspersky-Protection.crx
+      - name: Upload CRX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaspersky-protection-crx
+          path: Kaspersky-Protection.crx
+          if-no-files-found: error
